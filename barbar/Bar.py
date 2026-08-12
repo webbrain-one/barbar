@@ -24,8 +24,7 @@ class Bar(object):
         return self
 
     def __next__(self):
-        if len(self._time) < 2:
-            self._time.append(time.time())
+        self._time.append(time.time())
 
         self._batch_idx += self.batch_size
         if self._batch_idx > len(self.dataset):
